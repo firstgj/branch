@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<script>window.GJBR_HUB=1</script><script src="branch.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a1810">
+<title>퍼스트 지점 통합 관리 (샘플)</title>
+<meta name="claude:search" content="퍼스트바리스타제과제빵학원 광주·대구·부산 3개 지점 샘플 앱입니다. 지점 통합 관리 화면에서 지점별 매출과 할 일을 보고, 각 지점의 고객·수강생·관리자 화면으로 들어가 실제처럼 눌러 볼 수 있습니다. 모든 숫자와 이름은 가상입니다."><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;font-family:"Noto Sans KR",-apple-system,sans-serif;background:#f6f1ea;color:#2a1d14;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:linear-gradient(160deg,#3b2417,#6b3f24);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 16px}
+.top small{color:#f5c04a;font-weight:700}.top h1{margin:4px 0 2px;font-size:22px}.top p{margin:0;opacity:.8;font-size:12.5px}
+.tabs{display:flex;gap:6px;margin-top:12px}.tabs button{border:0;background:#fff2;color:#fff;border-radius:20px;padding:9px 14px;font:700 13.5px "Noto Sans KR",sans-serif;cursor:pointer}.tabs button.on{background:#f9c53a;color:#2a1810}
+.w{padding:14px;max-width:560px;margin:0 auto}
+.alert{display:block;width:100%;text-align:left;background:#fff1ec;border:1.5px solid #e9714a;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-family:inherit;color:inherit;cursor:pointer}
+.alert b{color:#c0391b;font-size:14px}.alert p{margin:4px 0 0;font-size:12.5px;color:#7a4a3a;line-height:1.6}
+.ok{background:#eef6ea;border-color:#8bbf72;cursor:default}.ok b{color:#3d7a26}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.g div{background:#fff;border-radius:12px;padding:9px 2px;text-align:center;font-size:11px;color:#8a7768}.g div b{display:block;font-size:20px;color:#2a1d14}.g div.r b{color:#c0391b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:12px;margin-bottom:12px}
+th{background:#efe5d9;font-weight:700;padding:8px 3px;color:#5a3a1a}td{padding:9px 3px;text-align:center;border-top:1px solid #f1e9df;white-space:nowrap}td:first-child{text-align:left;padding-left:12px;font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.red{color:#c0391b;font-weight:700}
+h3{font-size:15px;margin:18px 2px 8px}
+.ch{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.ch button{border:1px solid #e0d3c4;background:#fff;border-radius:20px;padding:7px 12px;font:700 12.5px "Noto Sans KR",sans-serif;color:#2a1d14;cursor:pointer}.ch button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.c{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:9px;border-left:5px solid var(--c);transition:box-shadow .3s}.c.hl{box-shadow:0 0 0 3px #f9c53a}
+.c .h{display:flex;justify-content:space-between;align-items:center;gap:6px}.c b{font-size:15px}
+.bd{font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:8px;padding:2px 7px;margin-right:6px}
+.st{font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;background:#fde9c4;color:#8a5a00;white-space:nowrap}.st.l{background:#fde0d6;color:#c0391b}
+.c small{display:block;font-size:12px;color:#8a7768;margin-top:4px;line-height:1.5}.c .mm{background:#faf6f1;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12px;color:#5a4a3c}
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}.bt button{border:0;background:#f3ebe1;border-radius:9px;padding:9px 0;font:700 12px "Noto Sans KR",sans-serif;color:#2a1d14;cursor:pointer}.bt button.k{background:#2a1810;color:#fff}
+.empty{background:#fff;border-radius:14px;padding:22px;text-align:center;color:#8a7768;font-size:13px}
+.tot{background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 18px #0001}.tot .l{font-size:13px;color:#8a7768}.tot .v{font-size:28px;font-weight:900;margin:4px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:#f6efe6;border-radius:10px;padding:5px 9px;font-size:12px}
+.br{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;border-left:6px solid var(--c)}
+.br b.nm{font-size:17px}.br .s{font-size:12px;color:#8a7768;margin-top:6px}.br .n{font-size:21px;font-weight:900;margin:2px 0 8px}
+.row{display:flex;gap:6px}.row div{flex:1;background:#f8f3ec;border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:#8a7768}.row div b{display:block;font-size:15px;color:#2a1d14}
+.bt2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.bt2 button{border:0;border-radius:11px;padding:11px 6px;font:700 13px "Noto Sans KR",sans-serif;background:#f3ebe1;color:#2a1d14;cursor:pointer}.bt2 button.p{background:var(--c);color:#fff}
+.bar{background:#fff;border-radius:16px;padding:14px 16px}.bar .r{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.bar .r i{display:block;height:12px;border-radius:6px;background:var(--c)}.bar .r span{width:40px}
+.note{font-size:11.5px;color:#a08f80;text-align:center;margin:18px 0 30px;line-height:1.6}.note button{border:0;background:none;color:#a0603a;text-decoration:underline;font:inherit;cursor:pointer}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:50}.sh>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sh h4{margin:0 0 4px;font-size:17px}.sh p{margin:0 0 12px;font-size:12.5px;color:#8a7768}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.sg button{border:1.5px solid #e6dacb;background:#faf6f1;border-radius:12px;padding:11px 4px;font:700 13.5px "Noto Sans KR",sans-serif;color:#2a1d14;cursor:pointer}.sg button.on{border-color:#2a1810;background:#2a1810;color:#fff}
+.sh textarea{width:100%;min-height:70px;border:1.5px solid #e6dacb;border-radius:12px;padding:10px;font:16px "Noto Sans KR",sans-serif;resize:vertical}
+.sh .go{display:flex;gap:6px;margin-top:10px}.sh .go button{flex:1;border:0;border-radius:12px;padding:13px;font:800 14.5px "Noto Sans KR",sans-serif;cursor:pointer;background:#f3ebe1;color:#2a1d14}.sh .go button.p{background:#f9c53a}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(42,24,16,.94);color:#fff;border-radius:12px;padding:11px 16px;font-size:14px;max-width:88%;text-align:center;z-index:60}
+</style></head><body>
+<div class="top"><small>컨트롤 타워</small><h1>지점 통합 관리</h1><p id="dt"></p>
+<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="br">지점</button></div></div>
+<div class="w" id="box"></div>
+<div id="toast" hidden></div>
+<script>
+{
+const C=window.GJBR_CFG,K=Object.keys(C),$=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=n=>Math.round(n).toLocaleString()+"원",M=n=>Math.round(n/1e4).toLocaleString()+"만",sc=(n,f)=>Math.round(n*f/1000)*1000;
+const now=Date.now(),d=new Date(now+9*36e5);
+$("dt").textContent=(d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일 ("+"일월화수목금토"[d.getUTCDay()]+") · 세 지점 문의·상담을 한곳에서";
+const LIM=60; /* 연락 안 한 문의 경고 기준 (분) */
+/* 가상 문의: 접수 후 지난 분(ago) 기준이라 열 때마다 시간이 그대로 흘러요 */
+/* 기록이 바뀐 문의도 전화번호를 다시 채워요 */
+const SEED=[
+ {id:"g1",br:"gj",n:"오지민",tel:"010-0000-5201",src:"카톡",subj:"취미",st:"접수대기",ago:14},
+ {id:"g2",br:"gj",n:"서민아",tel:"010-0000-5103",src:"인스타그램",subj:"입시",st:"재전화요망",ago:2*1440+300,memo:"저녁 7시 이후 통화 원함"},
+ {id:"d1",br:"dg",n:"한소희",tel:"010-0000-5101",src:"네이버",subj:"카페창업",st:"접수대기",ago:192},
+ {id:"d2",br:"dg",n:"김태민",tel:"010-0000-5202",src:"홈페이지",subj:"취업",st:"접수대기",ago:26},
+ {id:"d3",br:"dg",n:"정유나",tel:"010-0000-5203",src:"전화",subj:"제과제빵기능사",st:"부재",ago:1440+120,memo:"부재 1회 · 문자 남김"},
+ {id:"d4",br:"dg",n:"박준서",tel:"010-0000-5204",src:"지인 소개",subj:"카페창업",st:"재전화요망",ago:3*1440,memo:"주말에 다시 연락"},
+ {id:"b1",br:"bs",n:"윤지호",tel:"010-0000-5102",src:"홈페이지",subj:"제과제빵기능사",st:"접수대기",ago:100},
+ {id:"b2",br:"bs",n:"이하은",tel:"010-0000-5205",src:"당근",subj:"취미",st:"부재",ago:300,memo:"부재 1회"}];
+const STAT={gj:{today:2,trial:1,nores:0,first:"18분",f:[42,28,15]},dg:{today:1,trial:1,nores:2,first:"2시간 5분",slow:1,f:[37,16,6]},bs:{today:2,trial:1,nores:1,first:"47분",f:[29,17,8]}};
+let L=null;try{L=JSON.parse(localStorage.getItem("gjhq_cs")||"null")}catch(_){}
+if(!Array.isArray(L))L=SEED.map(x=>Object.assign({},x,{at:now-x.ago*6e4}));
+L.forEach(x=>{const s0=SEED.find(y=>y.id===x.id);if(s0&&!x.tel)x.tel=s0.tel});
+const keep=()=>{try{localStorage.setItem("gjhq_cs",JSON.stringify(L))}catch(_){}};
+let TAB="cs",F="all",HL="";
+const age=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+"분":m<1440?Math.floor(m/60)+"시간"+(m%60?" "+m%60+"분":""):Math.floor(m/1440)+"일"};
+const fmt=t=>{const x=new Date(t+9*36e5);return (x.getUTCMonth()+1)+"/"+x.getUTCDate()+" "+String(x.getUTCHours()).padStart(2,"0")+":"+String(x.getUTCMinutes()).padStart(2,"0")};
+const open=()=>L.filter(x=>!x.done);
+const late=()=>open().filter(x=>x.st==="접수대기"&&(Date.now()-x.at)/6e4>=LIM).sort((a,b)=>a.at-b.at);
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2600)}
+function card(x){const c=C[x.br],lt=x.st==="접수대기"&&(Date.now()-x.at)/6e4>=LIM;
+ return `<div class="c${HL===x.id?" hl":""}" id="q-${x.id}" style="--c:${c.c}"><div class="h"><span><span class="bd">${c.n}</span><b>${esc(x.n)}</b></span><span class="st${lt?" l":""}">${lt?age(x.at)+" 지남":esc(x.st)}</span></div>
+ <small>접수 ${fmt(x.at)} · ${esc(x.src)} · ${esc(x.subj)}${x.st==="접수대기"?" · 아직 연락 안 함":""}</small>${x.memo?`<div class="mm">${esc(x.memo)}</div>`:""}
+ <div class="bt"><button data-a="tel" data-i="${x.id}">전화</button><button data-a="sms" data-i="${x.id}">문자</button><button class="k" data-a="rec" data-i="${x.id}">기록하기</button><button data-a="ping" data-i="${x.id}">지점에 알림</button></div></div>`}
+function csView(){const O=open(),LT=late(),cnt=k=>O.filter(x=>k==="all"||x.br===k).length;
+ const wait=O.filter(x=>x.st==="접수대기").length,re=O.filter(x=>/재전화|부재/.test(x.st)).length;
+ const sum=k=>K.reduce((a,b)=>a+STAT[b][k],0);
+ const list=O.filter(x=>F==="all"||x.br===F).sort((a,b)=>(a.st==="접수대기"?0:1)-(b.st==="접수대기"?0:1)||a.at-b.at);
+ return (LT.length?`<button class="alert" data-a="jump" data-i="${LT[0].id}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.map(x=>C[x.br].n+"점 "+esc(x.n)+" ("+age(x.at)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
+  :`<div class="alert ok"><b>✓ ${LIM}분 넘게 밀린 문의가 없어요</b><p>새 문의는 들어온 뒤 ${LIM}분이 지나면 여기에 떠요.</p></div>`)+
+ `<div class="g"><div class="${wait?"r":""}"><b>${wait}</b>연락 전 문의</div><div><b>${sum("today")}</b>오늘 상담</div><div><b>${sum("trial")}</b>무료 체험</div><div><b>${re}</b>재연락 대상</div></div>
+ <h3>지점별 상담 현황</h3><table><tr><th>지점</th><th>연락 전</th><th>오늘 상담</th><th>결과 미입력</th><th>첫 연락까지</th></tr>${K.map(k=>{const s=STAT[k],w=O.filter(x=>x.br===k&&x.st==="접수대기").length;
+  return `<tr><td><span class="dot" style="background:${C[k].c}"></span>${C[k].n}</td><td class="${w>=2?"red":""}">${w}</td><td>${s.today}</td><td class="${s.nores?"red":""}">${s.nores}</td><td class="${s.slow?"red":""}">${s.first}</td></tr>`}).join("")}</table>
+ <h3>이번 달 문의 → 상담 → 등록</h3><table><tr><th>지점</th><th>문의</th><th>상담</th><th>등록</th><th>등록률</th></tr>${K.map(k=>{const f=STAT[k].f,r=Math.round(f[2]/f[0]*100);
+  return `<tr><td>${C[k].n}</td><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td class="${r<20?"red":""}">${r}%</td></tr>`}).join("")}</table>
+ <h3>처리할 문의 (세 지점 모아 보기)</h3><div class="ch">${[["all","전체"]].concat(K.map(k=>[k,C[k].n])).map(a=>`<button data-f="${a[0]}" class="${F===a[0]?"on":""}">${a[1]} ${cnt(a[0])}</button>`).join("")}</div>
+ ${list.length?list.map(card).join(""):`<div class="empty">처리할 문의가 없어요.</div>`}
+ <p class="note">샘플 화면 · 이름과 숫자는 가상이에요. 기록은 이 기기에만 남아요.<br><button data-a="reset">샘플 처음 상태로 되돌리기</button></p>`}
+function saleView(){let tot=0,card=0,cash=0,mx=0,mon={},ts=0;K.forEach(k=>{const f=C[k].f;tot+=sc(1484000,f);card+=sc(784000,f);cash+=sc(700000,f);mon[k]=sc(18000000,f)-sc(280000,f);mx=Math.max(mx,mon[k]);ts+=mon[k]});
+ return `<div class="tot"><div class="l">오늘 전 지점 매출</div><div class="v">${W(tot)}</div><div class="chips"><span>카드 ${W(card)}</span><span>현금 ${W(cash)}</span><span>신규 등록 ${2*K.length}명</span></div></div>
+ <h3>지점별 오늘 매출</h3><div class="bar">${K.map(k=>`<div class="r" style="--c:${C[k].c}"><span>${C[k].n}</span><i style="width:${Math.round(C[k].f*55)}%"></i>${W(sc(1484000,C[k].f))}</div>`).join("")}</div>
+ <h3>이번 달 지점별 순매출</h3><div class="bar">${K.map(k=>`<div class="r" style="--c:${C[k].c}"><span>${C[k].n}</span><i style="width:${Math.round(mon[k]/mx*58)}%"></i>${M(mon[k])}</div>`).join("")}<div class="r" style="margin-top:12px;font-weight:700"><span>합계</span>${M(ts)} 원</div></div>
+ <p class="note">지점별 자세한 매출은 '지점' 탭에서 '매출 분석'을 눌러 보세요.</p>`}
+function brView(){const O=open();return K.map(k=>{const c=C[k];return `<div class="br" style="--c:${c.c}"><b class="nm">${c.n}점</b><div class="s">오늘 매출</div><div class="n">${W(sc(1484000,c.f))}</div>
+ <div class="row"><div><b>${O.filter(x=>x.br===k).length}</b>처리할 문의</div><div><b>${STAT[k].today}</b>오늘 상담</div><div><b>2</b>도착한 원서</div></div>
+ <div class="bt2"><button class="p" data-k="${k}" data-r="adm" data-u="index.html#student">관리자 화면</button><button data-k="${k}" data-r="visit" data-u="index.html#home">고객 화면</button>
+ <button data-k="${k}" data-r="adm" data-u="consult.html">상담 관리</button><button data-k="${k}" data-r="adm" data-u="sales.html">매출 분석</button></div></div>`}).join("")+
+ `<p class="note">지점마다 앱과 자료는 따로 운영되고, 이 화면에서만 세 지점을 한눈에 봅니다.</p>`}
+function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
+const OPT=["통화 완료","상담 예약","부재","재전화요망","등록","취소"];
+function rec(x){const s=document.createElement("div");s.className="sh";let pick="";
+ s.innerHTML=`<div><h4>${C[x.br].n}점 · ${esc(x.n)}</h4><p>${esc(x.subj)} · 지금 상태: ${esc(x.st)}</p><div class="sg">${OPT.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div>
+ <textarea id="mm" placeholder="메모 (예: 토요일 2시 방문 상담 예약)"></textarea><div class="go"><button data-x="1">닫기</button><button class="p" data-s="1">저장</button></div></div>`;
+ s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(e.target===s)s.remove();return}
+  if(b.dataset.o){pick=b.dataset.o;s.querySelectorAll("[data-o]").forEach(y=>y.classList.toggle("on",y===b));return}
+  if(b.dataset.x){s.remove();return}
+  if(b.dataset.s){if(!pick){toast("결과를 하나 골라 주세요.");return}const m=s.querySelector("#mm").value.trim();
+   x.st=pick==="통화 완료"?"통화 완료":pick;x.memo=(m?m+" · ":"")+fmt(Date.now())+" "+pick;
+   if(/상담 예약|등록|취소|통화 완료/.test(pick))x.done=1;keep();s.remove();draw();
+   toast(x.done?C[x.br].n+"점 "+x.n+" → '"+pick+"'로 처리했어요.":"기록했어요. 재연락 대상에 남아 있어요.")}});
+ document.body.appendChild(s);GJSHEET(s)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t){if(b.dataset.t!==TAB)location.hash=b.dataset.t;return}
+ if(b.dataset.f){F=b.dataset.f;draw();return}
+ if(b.dataset.k){const k=b.dataset.k,r=b.dataset.r,P="bs_"+k+"_";let o={};try{o=JSON.parse(localStorage.getItem("gjbs")||"{}")||{}}catch(_){}
+  try{["gjs","gjp","gjat","gjatT","gjadm","gjcert","gjex","gjsp","gjpv","gjstaff","gjstaffnm"].forEach(x=>localStorage.removeItem(P+x));
+  if(r==="adm"){localStorage.setItem(P+"gjat","demo"+"x".repeat(44));localStorage.setItem(P+"gjatT",String(Date.now()));localStorage.setItem(P+"gjadm","1");localStorage.setItem(P+"gjcert","1")}
+  o.br=k;o.role=r;localStorage.setItem("gjbs",JSON.stringify(o))}catch(_){}location.href=b.dataset.u;return}
+ const a=b.dataset.a,x=L.find(y=>y.id===b.dataset.i);
+ if(a==="reset"){L=SEED.map(y=>Object.assign({},y,{at:Date.now()-y.ago*6e4}));keep();F="all";draw();toast("샘플을 처음 상태로 되돌렸어요.");return}
+ if(a==="jump"&&x){F="all";HL=x.id;draw();const el=$("q-"+x.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{HL="";const z=$("q-"+x.id);if(z)z.classList.remove("hl")},2500);return}
+ if(!x)return;
+ if(a==="tel")toast("샘플이라 실제로 걸리지 않아요. 실제로는 "+x.n+"님께 바로 전화가 걸려요.");
+ if(a==="sms")GJSMS({br:x.br,n:x.n,tel:x.tel||"",subj:x.subj,st:x.st,d:x.d,t:x.t},()=>toast("샘플이라 실제로 보내지 않아요. 실제 앱에서는 이 내용이 채워진 문자 앱이 열려요."));
+ if(a==="ping")toast(C[x.br].n+"점 담당자에게 '"+x.n+"님 문의를 확인해 주세요' 알림을 보냈어요. (샘플)");
+ if(a==="rec")rec(x)});
+const fromHash=()=>{const h=(location.hash||"").slice(1);TAB=/^(cs|sale|br)$/.test(h)?h:"cs";draw();scrollTo(0,0)};
+addEventListener("hashchange",fromHash);fromHash();setInterval(()=>{if(TAB==="cs"&&!document.querySelector(".sh"))draw()},60000);
+}
+</script></body></html>

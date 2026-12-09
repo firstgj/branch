@@ -14,7 +14,7 @@
     bs: { n: '부산', f: 0.6, tel: '051-000-0000', c: '#7a4fa0' }
   };
   window.GJBR_CFG = CFG;
-  /* ── 체험 링크 잠금 (2026-12-09): 깃허브 주소에서는 받은 링크(?d=번호)로만 정해진 시간 동안 열려요. 원장님 기기는 원장 전용 주소로 한 번 열면 계속 열려요. ── */
+  /* ── 체험 링크 잠금 (2026-12-09, 남은 시간 표시는 숨김): 깃허브 주소에서는 받은 링크(?d=번호)로만 정해진 시간 동안 열려요. 원장님 기기는 원장 전용 주소로 한 번 열면 계속 열려요. ── */
   (function () {
     if (!/github\.io$|firstgj\.kr$|^localhost$/.test(location.hostname)) return;
     var API = 'https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec';
@@ -27,7 +27,7 @@
     function hex(s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
     if (rd('gjbsown') === OWN) return;
     var css = '#gjbsLock{position:fixed;inset:0;z-index:2147483600;background:#2a1810;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:"Noto Sans KR",-apple-system,sans-serif}#gjbsLock b{display:block;font-size:21px;margin:10px 0 12px}#gjbsLock p{margin:0 0 8px;line-height:1.6;color:rgba(255,255,255,.85);font-size:15px}' +
-      '#gjbsLeft{position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483100;background:rgba(42,24,16,.9);color:#f9c53a;border-radius:20px;padding:7px 12px;font:800 12.5px "Noto Sans KR",sans-serif;pointer-events:none}';
+      '#gjbsLeft{display:none!important;position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483100;background:rgba(42,24,16,.9);color:#f9c53a;border-radius:20px;padding:7px 12px;font:800 12.5px "Noto Sans KR",sans-serif;pointer-events:none}';
     function addCss() { if (document.getElementById('gjbsGateCss')) return; var s = document.createElement('style'); s.id = 'gjbsGateCss'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
     var locked = false;
     function lock(t1, t2, ic) { locked = true; window.GJBS_LOCKED = 1;

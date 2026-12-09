@@ -14,6 +14,59 @@
     bs: { n: '부산', f: 0.6, tel: '051-000-0000', c: '#7a4fa0' }
   };
   window.GJBR_CFG = CFG;
+  /* ── 체험 링크 잠금 (2026-12-09): 깃허브 주소에서는 받은 링크(?d=번호)로만 정해진 시간 동안 열려요. 원장님 기기는 원장 전용 주소로 한 번 열면 계속 열려요. ── */
+  (function () {
+    if (!/github\.io$|firstgj\.kr$|^localhost$/.test(location.hostname)) return;
+    var API = 'https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec';
+    var OWN = 'a0ea11231b7c4ab070d1006661743319d7fb966619c02b870c365b9f6df7b703', oF = window.fetch.bind(window), q = new URLSearchParams(location.search);
+    function rd(k) { try { return oGet.call(LS0, k); } catch (e) { return null; } }
+    function wr(k, v) { try { oSet.call(LS0, k, v); } catch (e) {} }
+    function clean() { try { history.replaceState(history.state, '', location.pathname + (location.hash || '')); } catch (e) {} }
+    var own = q.get('own'), tk = String(q.get('d') || '').trim().toLowerCase();
+    if (own || tk) clean();
+    function hex(s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+    if (rd('gjbsown') === OWN) return;
+    var css = '#gjbsLock{position:fixed;inset:0;z-index:2147483600;background:#2a1810;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:"Noto Sans KR",-apple-system,sans-serif}#gjbsLock b{display:block;font-size:21px;margin:10px 0 12px}#gjbsLock p{margin:0 0 8px;line-height:1.6;color:rgba(255,255,255,.85);font-size:15px}' +
+      '#gjbsLeft{position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483100;background:rgba(42,24,16,.9);color:#f9c53a;border-radius:20px;padding:7px 12px;font:800 12.5px "Noto Sans KR",sans-serif;pointer-events:none}';
+    function addCss() { if (document.getElementById('gjbsGateCss')) return; var s = document.createElement('style'); s.id = 'gjbsGateCss'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
+    var locked = false;
+    function lock(t1, t2, ic) { locked = true; window.GJBS_LOCKED = 1;
+      function draw() { addCss(); var o = document.getElementById('gjbsLock'); if (!o) { o = document.createElement('div'); o.id = 'gjbsLock'; document.body.appendChild(o); }
+        o.innerHTML = '<div><div style="font-size:44px">' + (ic || '🔒') + '</div><b></b><p></p></div>'; o.querySelector('b').textContent = t1; o.querySelector('p').textContent = t2;
+        var l = document.getElementById('gjbsLeft'); if (l) l.remove(); }
+      if (document.body) draw(); else document.addEventListener('DOMContentLoaded', draw); }
+    function cover() { function d() { if (locked || document.getElementById('gjbsLock')) return; addCss(); var o = document.createElement('div'); o.id = 'gjbsLock'; o.innerHTML = '<div><b>링크 확인 중…</b></div>'; document.body.appendChild(o); }
+      if (document.body) d(); else document.addEventListener('DOMContentLoaded', d); }
+    function uncover() { var o = document.getElementById('gjbsLock'); if (o && !locked) o.remove(); }
+    if (own) { hex(own).then(function (h) { if (h === OWN) { wr('gjbsown', OWN); location.reload(); } else lock('원장 전용 주소가 맞지 않아요', '받은 주소를 다시 확인해 주세요.'); }); cover(); return; }
+    var T = null; try { T = JSON.parse(rd('gjbsT') || 'null'); } catch (e) {}
+    if (/^[0-9a-f]{16,40}$/.test(tk) && (!T || T.t !== tk)) { T = { t: tk, end: 0 }; wr('gjbsT', JSON.stringify(T)); }
+    var dv = rd('gjbsdv'); if (!dv) { dv = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); wr('gjbsdv', dv); }
+    if (!T || !T.t) { lock('받은 링크로 열어 주세요', '이 화면은 체험 링크로만 볼 수 있어요.'); return; }
+    function left() { return T.end ? Math.max(0, T.end - Date.now()) : 0; }
+    function pill() { if (locked) return; var l = left(); if (T.end && l <= 0) { lock('체험 시간이 끝났어요', '둘러봐 주셔서 감사합니다. 이 링크는 이제 열 수 없어요.', '⏰'); return; }
+      if (!document.body) return; addCss(); var e = document.getElementById('gjbsLeft'); if (!e) { e = document.createElement('div'); e.id = 'gjbsLeft'; document.body.appendChild(e); }
+      var m = Math.ceil(l / 60000); e.textContent = '⏰ 체험 ' + (m >= 60 ? Math.floor(m / 60) + '시간 ' + (m % 60 ? m % 60 + '분 ' : '') : m + '분 ') + '남음'; }
+    function verify(first) {
+      oF(API + '?a=dm&t=' + T.t + '&dv=' + dv, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { var w = j.why; lock(w === 'other' ? '다른 기기에서 이미 사용 중인 링크예요' : w === 'end' ? '체험 시간이 끝났어요' : '사용할 수 없는 링크예요', w === 'other' ? '체험 링크는 처음 연 기기 한 대에서만 쓸 수 있어요.' : '이 링크는 이제 열 수 없어요.', w === 'end' ? '⏰' : '🔒'); return; }
+        T.end = Date.now() + j.left * 1000; wr('gjbsT', JSON.stringify(T)); uncover(); pill();
+      }).catch(function () { if (first && !(T.end && left() > 0)) lock('링크를 확인하지 못했어요', '인터넷 연결을 확인한 뒤 링크를 다시 열어 주세요.'); });
+    }
+    if (!(T.end && left() > 0)) cover(); else document.addEventListener('DOMContentLoaded', pill);
+    verify(true); setInterval(pill, 20000); setInterval(function () { verify(false); }, 5 * 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { pill(); verify(false); } });
+    /* 보는 중 신호: '체험링크' 시트에 마지막으로 본 시각·화면을 남겨요 */
+    var lastS = '', lastT = 0;
+    function scr() { var f = location.pathname.split('/').pop() || 'index.html', h = (location.hash || '').slice(1);
+      var P = { 'hq.html': '통합 관리', 'sales.html': '매출 분석', 'consult.html': '상담 관리', 'inbox.html': '도착한 원서', 'today.html': '오늘의 학원', 'pay.html': '강사 급여', 'jobs.html': '구인·지원' }[f] || '지점 앱';
+      var b = ''; try { b = ({ gj: '광주', dg: '대구', bs: '부산' })[JSON.parse(rd('gjbs') || '{}').br] || ''; } catch (e) {}
+      return '지점샘플·' + (f === 'hq.html' ? P : (b ? b + ' ' : '') + P) + (h && f === 'index.html' ? '·' + h : ''); }
+    function beat(force) { if (locked || document.hidden || !(T.end && left() > 0)) return; var s = scr(), n = Date.now(); if (!force && s === lastS && n - lastT < 170000) return; lastS = s; lastT = n;
+      oF(API + '?a=dmb&t=' + T.t + '&dv=' + dv + '&s=' + encodeURIComponent(s), { cache: 'no-store' }).catch(function () {}); }
+    setTimeout(function () { beat(true); }, 2500); setInterval(function () { beat(false); }, 60000);
+    window.addEventListener('hashchange', function () { setTimeout(function () { beat(false); }, 1500); });
+  })();
   /* ── 화면 크기에 맞춰 자동 축소·확대 (2026-12-09): 폭 400 기준으로 작은 폰은 줄이고 큰 폰은 키워요. 카톡 등 브라우저의 글자 크기 설정에 흔들리지 않게 해요 ── */
   (function () {
     function fit() {

@@ -17,6 +17,23 @@
   /* ── 체험 링크 잠금 (2026-12-09, 남은 시간 표시는 숨김): 깃허브 주소에서는 받은 링크(?d=번호)로만 정해진 시간 동안 열려요. 원장님 기기는 원장 전용 주소로 한 번 열면 계속 열려요. ── */
   (function () {
     if (!/github\.io$|firstgj\.kr$|^localhost$/.test(location.hostname)) return;
+    /* 카톡에서 열면 바로 기본 브라우저(크롬)로 넘겨요. 카톡 안에서는 체험 시간을 시작하지 않아요 (2026-12-10) */
+    if (/KAKAOTALK/i.test(navigator.userAgent) && /android/i.test(navigator.userAgent)) {
+      var goUrl = location.href;
+      var goExt = function () { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(goUrl); };
+      goExt();
+      var kd = function () { if (document.getElementById('gjbsKko')) return; var o = document.createElement('div'); o.id = 'gjbsKko';
+        o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#2a1810;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:"Noto Sans KR",-apple-system,sans-serif';
+        o.innerHTML = '<div><div style="font-size:40px">🌐</div><b style="display:block;font-size:22px;margin:14px 0 8px">크롬으로 여는 중이에요</b><p style="margin:0 0 20px;opacity:.8;line-height:1.6">넘어가지 않으면 아래 버튼을 눌러 주세요.</p><button type="button" style="border:0;border-radius:14px;background:#f9c53a;color:#2a1810;font-family:inherit;font-weight:900;font-size:17px;padding:14px 22px">크롬으로 열기</button></div>';
+        o.querySelector('button').onclick = goExt; document.body.appendChild(o); };
+      if (document.body) kd(); else document.addEventListener('DOMContentLoaded', kd);
+      window.GJBS_LOCKED = 1; return;
+    }
+    /* 크롬에서는 화면을 처음 누르는 순간 위아래 줄이 사라지는 전체 화면으로 바꿔요 (2026-12-10) */
+    (function () { var de = document.documentElement, rq = de.requestFullscreen || de.webkitRequestFullscreen;
+      if (!rq || !/android/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) return;
+      var fs = function () { if (document.fullscreenElement || document.webkitFullscreenElement) return; try { var r = rq.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} };
+      document.addEventListener('pointerup', fs, true); document.addEventListener('touchend', fs, true); })();
     var API = 'https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec';
     var OWN = 'a0ea11231b7c4ab070d1006661743319d7fb966619c02b870c365b9f6df7b703', oF = window.fetch.bind(window), q = new URLSearchParams(location.search);
     function rd(k) { try { return oGet.call(LS0, k); } catch (e) { return null; } }
